@@ -256,8 +256,10 @@ a, button, summary, [role="button"], label, .linked, .cue {
 		content: '';
 		position: absolute;
 		z-index: -1;
-		top: -2.5rem;
-		bottom: -3rem;
+		/* the grid clips overflow (for the skill slide), so the strip can only rise into the
+		   grid's own top padding (lg:pt-16 in index.astro); it ends with the grid at the bottom */
+		top: -4rem;
+		bottom: 0;
 		left: -1.75rem;
 		right: -100vw;
 		background: var(--color-rail);

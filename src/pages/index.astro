@@ -29,7 +29,7 @@ import { profile, entries, skills } from '../data/site';
 			     `order` puts Education before Projects.
 			     overflow-y: clip lets the main column slide (see Skills.astro) without spilling over
 			     Contact — and unlike overflow: hidden it doesn't break position: sticky. -->
-			<div class="flex flex-col lg:grid lg:grid-cols-2 lg:gap-x-14 lg:[overflow-y:clip]">
+			<div class="flex flex-col lg:grid lg:grid-cols-2 lg:gap-x-14 lg:pt-16 lg:[overflow-y:clip]">
 				<div class="contents lg:block" data-main-col>
 					<Index id="research" title="Research Experience" class="order-1" entries={entries.filter((e) => e.section === 'research')} />
 					<Index id="work" title="Work Experience" class="order-2 mt-12 lg:mt-16" entries={entries.filter((e) => e.section === 'work')} />
