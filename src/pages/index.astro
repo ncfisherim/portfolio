@@ -103,26 +103,11 @@ import { profile, entries, skills } from '../data/site';
 </script>
 
 <script>
-	// Wind reveal (see global.css). Mark everything below the fold, then let each piece in as
-	// it enters, staggered when several arrive together.
-	if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
-		const items = [...document.querySelectorAll<HTMLElement>('[data-reveal]')].filter(
-			(el) => el.getBoundingClientRect().top > innerHeight,
-		);
-		items.forEach((el) => el.setAttribute('data-pending', ''));
-		const io = new IntersectionObserver(
-			(hits) => {
-				const entering = hits.filter((h) => h.isIntersecting).map((h) => h.target as HTMLElement);
-				entering.forEach((el, i) => {
-					io.unobserve(el);
-					el.style.transitionDelay = `${i * 90}ms`;
-					el.removeAttribute('data-pending');
-					// clear the delay once in, so hover/open transitions stay instant
-					setTimeout(() => (el.style.transitionDelay = ''), 1000 + i * 90);
-				});
-			},
-			{ rootMargin: '0px 0px -8% 0px' },
-		);
-		items.forEach((el) => io.observe(el));
+	// Rail dimming (global.css): once Contact comes into view there's nothing left to read on
+	// the left, so the right column comes up to full ink.
+	const rail = document.querySelector<HTMLElement>('.rail');
+	const contact = document.getElementById('contact');
+	if (rail && contact && 'IntersectionObserver' in window) {
+		new IntersectionObserver(([e]) => rail.toggleAttribute('data-reached', e.isIntersecting)).observe(contact);
 	}
 </script>

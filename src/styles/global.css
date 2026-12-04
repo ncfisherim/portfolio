@@ -256,18 +256,19 @@ a, button, summary, [role="button"], label, .linked, .cue {
 	}
 }
 
-/* Wind reveal: as each heading/entry/skill group first scrolls into view, its streak draws
-   and it drifts in from the left. Only elements below the fold at load are hidden (set by
-   the script in index.astro), so nothing ever flashes, and no-JS / reduced motion see it all. */
-[data-reveal] {
-	transition-property: opacity, transform;
-	transition-duration: 0.7s, 0.9s;
-	transition-timing-function: ease-out, cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-[data-reveal][data-pending] {
-	opacity: 0;
-	transform: translateX(-14px);
-}
-.entry[data-pending] .kind::before {
-	width: 0;
+/* The rail waits its turn: while you read the experience on the left, Education and Skills
+   sit dimmed, and come up to full ink when the pointer moves onto them or keyboard focus
+   lands inside. Mouse/trackpad only (hover: hover), so touch never gets stuck dim. The tint
+   (::before) stays; only the content dims. */
+@media (min-width: 1024px) and (hover: hover) {
+	.rail > * {
+		opacity: 0.45;
+		transition: opacity 0.5s ease-out;
+	}
+	.rail:hover > *,
+	.rail:focus-within > *,
+	.rail[data-reached] > * {
+		opacity: 1;
+		transition-duration: 0.25s;
+	}
 }
