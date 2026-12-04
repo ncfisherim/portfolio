@@ -35,7 +35,7 @@ import { profile, entries, skills } from '../data/site';
 					<Index id="work" title="Work Experience" class="order-2 mt-12 lg:mt-16" entries={entries.filter((e) => e.section === 'work')} />
 					<Index id="projects" title="Projects" class="order-4 mt-12 lg:mt-16" entries={entries.filter((e) => e.section === 'projects')} />
 				</div>
-				<div class="contents lg:block">
+				<div class="contents lg:block rail">
 					<Index id="education" title="Education" class="order-3 mt-12 lg:mt-0" compact entries={entries.filter((e) => e.section === 'education')} />
 					<Skills groups={skills} class="order-5 mt-12 skills-sticky" compact />
 				</div>
@@ -100,4 +100,29 @@ import { profile, entries, skills } from '../data/site';
 			setTimeout(() => (label.textContent = 'Copy'), 1800);
 		});
 	});
+</script>
+
+<script>
+	// Wind reveal (see global.css). Mark everything below the fold, then let each piece in as
+	// it enters, staggered when several arrive together.
+	if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+		const items = [...document.querySelectorAll<HTMLElement>('[data-reveal]')].filter(
+			(el) => el.getBoundingClientRect().top > innerHeight,
+		);
+		items.forEach((el) => el.setAttribute('data-pending', ''));
+		const io = new IntersectionObserver(
+			(hits) => {
+				const entering = hits.filter((h) => h.isIntersecting).map((h) => h.target as HTMLElement);
+				entering.forEach((el, i) => {
+					io.unobserve(el);
+					el.style.transitionDelay = `${i * 90}ms`;
+					el.removeAttribute('data-pending');
+					// clear the delay once in, so hover/open transitions stay instant
+					setTimeout(() => (el.style.transitionDelay = ''), 1000 + i * 90);
+				});
+			},
+			{ rootMargin: '0px 0px -8% 0px' },
+		);
+		items.forEach((el) => io.observe(el));
+	}
 </script>

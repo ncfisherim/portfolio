@@ -15,6 +15,7 @@
 	--color-line: #d2d0c9;
 	--color-kite: #ff4a1c;      /* graphics only: rules, cross, focus, cursor */
 	--color-kite-ink: #b3310a;  /* accessible orange for text */
+	--color-rail: #e2e0d9;      /* tinted right column (Education + Skills) */
 }
 
 @media (prefers-color-scheme: dark) {
@@ -25,6 +26,7 @@
 		--color-line: #2b2b29;
 		--color-kite: #ff5a2e;
 		--color-kite-ink: #ff8159;
+		--color-rail: #1d1d1b;
 	}
 }
 
@@ -232,4 +234,40 @@ a, button, summary, [role="button"], label, .linked, .cue {
 		position: sticky;
 		top: 5rem;
 	}
+}
+
+/* Right column (Education + Skills) on a slightly darker grey that runs to the window's
+   right edge: the left reads as the story, the right as the index. A full-bleed strip,
+   not a card: no rounding, no border. Starts halfway into the column gap. */
+@media (min-width: 1024px) {
+	.rail {
+		position: relative;
+		isolation: isolate;
+	}
+	.rail::before {
+		content: '';
+		position: absolute;
+		z-index: -1;
+		top: -2.5rem;
+		bottom: -3rem;
+		left: -1.75rem;
+		right: -100vw;
+		background: var(--color-rail);
+	}
+}
+
+/* Wind reveal: as each heading/entry/skill group first scrolls into view, its streak draws
+   and it drifts in from the left. Only elements below the fold at load are hidden (set by
+   the script in index.astro), so nothing ever flashes, and no-JS / reduced motion see it all. */
+[data-reveal] {
+	transition-property: opacity, transform;
+	transition-duration: 0.7s, 0.9s;
+	transition-timing-function: ease-out, cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+[data-reveal][data-pending] {
+	opacity: 0;
+	transform: translateX(-14px);
+}
+.entry[data-pending] .kind::before {
+	width: 0;
 }

@@ -16,7 +16,7 @@ const { groups, class: className = '', compact = false } = Astro.props;
 
 <section id="skills" aria-labelledby="skills-h" class:list={['scroll-mt-20', className]} data-skills>
 	<!-- Same heading treatment as Research/Work: 2px kite rule under the title -->
-	<div class="border-b-2 border-kite pb-3">
+	<div class="border-b-2 border-kite pb-3" data-reveal>
 		<h2 id="skills-h" class="font-display text-2xl font-medium tracking-[-0.015em] text-kite-ink sm:text-3xl">Skills</h2>
 	</div>
 
@@ -25,7 +25,7 @@ const { groups, class: className = '', compact = false } = Astro.props;
 		<div class:list={['grid grid-cols-2 gap-x-6 gap-y-9', compact ? 'lg:gap-y-7' : 'lg:grid-cols-3 lg:gap-x-10']}>
 			{
 				groups.map((g) => (
-					<div>
+					<div data-reveal>
 						<h3 class="mb-2.5 font-display text-base font-medium text-kite-ink sm:text-[1.0625rem]">{g.group}</h3>
 						<ul class="space-y-1">
 							{g.items.map((s) => (
