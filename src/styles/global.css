@@ -5,8 +5,8 @@
    Palette: lab-grey paper + one "kite orange" accent.
    ─────────────────────────────────────────────── */
 @theme {
-	--font-sans: "Funnel Sans Variable", ui-sans-serif, system-ui, sans-serif;
-	--font-display: "Funnel Display Variable", "Funnel Sans Variable", ui-sans-serif, system-ui, sans-serif;
+	--font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+	--font-display: "Newsreader Variable", ui-serif, Georgia, serif;
 	--font-mono: "IBM Plex Mono", ui-monospace, monospace;
 
 	--color-paper: #ecebe7;
@@ -37,7 +37,7 @@ html {
 }
 
 body {
-	font-feature-settings: "ss01", "cv11";
+	font-optical-sizing: auto;
 }
 
 ::selection {

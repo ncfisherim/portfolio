@@ -1,7 +1,7 @@
 ---
 // The hero: just the name, centered, with wind moving through it.
 // Three motions (all disabled under prefers-reduced-motion):
-//   1. Wind — gusts sweep across the letters as waves of font weight (Funnel Display's
+//   1. Wind — gusts sweep across the letters as waves of font weight (Newsreader's
 //      300–800 wght axis). The cursor/finger acts as wind too, and fast scrolling kicks up a gust.
 //   2. Particles — faint streaks drift left→right behind the name. Gusts are shared: where a gust
 //      front is passing through the letters, the streaks at that x speed up and stretch.
@@ -18,7 +18,7 @@ const words = name.split(' ');
 	<canvas class="wind" data-wind aria-hidden="true"></canvas>
 	<!-- Wrapper keeps the name itself centered; the role line hangs below it (absolute) -->
 	<div class="relative">
-	<h1 class="name relative text-center font-display leading-[0.86] tracking-[-0.035em]" data-hero-name>
+	<h1 class="name relative text-center font-display leading-[0.9] tracking-[-0.02em]" data-hero-name>
 		<span class="sr-only">{name}</span>
 		<span aria-hidden="true" class="inline-block origin-top-left will-change-transform" data-hero-inner>
 			{
