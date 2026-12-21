@@ -39,6 +39,17 @@ const jsonLd = {
 
 		<meta name="theme-color" content="#ecebe7" media="(prefers-color-scheme: light)" />
 		<meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)" />
+		<!-- Theme: a choice made with the header switch beats the OS setting. Runs before first
+		     paint so a returning visitor never sees a flash of the other theme. -->
+		<script is:inline>
+			try {
+				const t = localStorage.getItem('theme');
+				if (t === 'light' || t === 'dark') {
+					document.documentElement.dataset.theme = t;
+					document.querySelectorAll('meta[name="theme-color"]').forEach((m) => (m.content = t === 'dark' ? '#121211' : '#ecebe7'));
+				}
+			} catch {}
+		</script>
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 		<link rel="sitemap" href="/sitemap-index.xml" />

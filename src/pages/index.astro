@@ -8,14 +8,19 @@ import { profile, entries, skills } from '../data/site';
 
 <Layout>
 	<header class="fixed inset-x-0 top-0 z-40 bg-paper/85 backdrop-blur-md">
-		<div class="mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-4 text-sm sm:px-8 lg:px-12">
+		<div class="mx-auto flex h-14 max-w-7xl items-center justify-between gap-2 px-4 sm:gap-4 text-sm sm:px-8 lg:px-12">
 			<!-- The hero name shrinks into this slot on scroll (see Hero.astro) -->
 			<a href="/" class="font-display text-[1.0625rem] font-[520] tracking-[-0.01em]" data-header-name>{profile.name}</a>
-			<nav aria-label="Primary" class="flex items-center gap-2.5 text-xs min-[380px]:gap-3 min-[380px]:text-[0.8125rem] min-[400px]:gap-5 min-[400px]:text-sm sm:gap-1.5 sm:text-base">
+			<nav aria-label="Primary" class="flex items-center gap-1.5 text-xs min-[380px]:gap-2 min-[380px]:text-[0.8125rem] min-[440px]:gap-4 min-[440px]:text-sm sm:gap-1.5 sm:text-base">
 				<a class="navlink" href="#research">Research</a>
 				<a class="navlink" href="#work">Work</a>
 				<a class="navlink" href="#contact">Contact</a>
 				<a class="navlink navlink-cta" href={profile.resume} target="_blank" rel="noopener">Résumé<span class="sr-only"> (PDF, opens in new tab)</span></a>
+				<button type="button" role="switch" aria-checked="false" aria-label="Dark mode" title="Dark mode" class="theme-switch" data-theme-switch></button>
+				<!-- Set the switch's state before first paint, so the knob doesn't slide on load -->
+				<script is:inline>
+					document.querySelector('[data-theme-switch]').setAttribute('aria-checked', String(document.documentElement.dataset.theme ? document.documentElement.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches));
+				</script>
 			</nav>
 		</div>
 	</header>
@@ -100,6 +105,42 @@ import { profile, entries, skills } from '../data/site';
 			setTimeout(() => (label.textContent = 'Copy'), 1800);
 		});
 	});
+</script>
+
+<script>
+	// Theme switch. With no saved choice the site follows the OS (live, if it changes). Flipping
+	// the switch saves the choice, unless it lands back on the OS setting: then the save is
+	// cleared and the site goes back to following the OS.
+	const root = document.documentElement;
+	const sys = window.matchMedia('(prefers-color-scheme: dark)');
+	const sw = document.querySelector<HTMLButtonElement>('[data-theme-switch]');
+	const isDark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : sys.matches);
+	const paint = () => {
+		const dark = isDark();
+		sw?.setAttribute('aria-checked', String(dark));
+		// Browser chrome (mobile address bar) matches the page
+		document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((m) => {
+			const d = root.dataset.theme ? dark : m.media.includes('dark');
+			m.content = d ? '#121211' : '#ecebe7';
+		});
+		window.dispatchEvent(new Event('themechange')); // the hero canvas re-reads its colors
+	};
+	sw?.addEventListener('click', () => {
+		const next = isDark() ? 'light' : 'dark';
+		try {
+			if ((next === 'dark') === sys.matches) {
+				delete root.dataset.theme;
+				localStorage.removeItem('theme');
+			} else {
+				root.dataset.theme = next;
+				localStorage.setItem('theme', next);
+			}
+		} catch {
+			root.dataset.theme = next; // storage blocked: still switch for this visit
+		}
+		paint();
+	});
+	sys.addEventListener('change', paint);
 </script>
 
 <script>

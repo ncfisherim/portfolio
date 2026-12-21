@@ -18,8 +18,15 @@
 	--color-rail: #e2e0d9;      /* tinted right column (Education + Skills) */
 }
 
+/* Theme: follows the OS setting until the visitor flips the header switch, which sets
+   data-theme="light" | "dark" on <html> (and remembers it; see Layout.astro). The dark values
+   appear twice because CSS can't share one block between a media query and a selector. */
+:root {
+	color-scheme: light;
+}
 @media (prefers-color-scheme: dark) {
-	:root {
+	:root:not([data-theme="light"]) {
+		color-scheme: dark;
 		--color-paper: #121211;
 		--color-ink: #ecebe7;
 		--color-muted: #9d9c96;
@@ -27,6 +34,71 @@
 		--color-kite: #ff5a2e;
 		--color-kite-ink: #ff8159;
 		--color-rail: #1d1d1b;
+	}
+}
+:root[data-theme="dark"] {
+	color-scheme: dark;
+	--color-paper: #121211;
+	--color-ink: #ecebe7;
+	--color-muted: #9d9c96;
+	--color-line: #2b2b29;
+	--color-kite: #ff5a2e;
+	--color-kite-ink: #ff8159;
+	--color-rail: #1d1d1b;
+}
+
+/* Theme switch (header). The knob is a kite-orange sun (full disc) in light that carves itself
+   into a crescent moon in dark. Phones get the knob alone (the header has ~8px to spare at
+   360px), with an invisible 40px tap area; from 640px it sits in an outlined pill like the
+   Résumé button and slides across. */
+.theme-switch {
+	position: relative;
+	flex: none;
+	width: 0.95rem;
+	height: 0.95rem;
+	border-radius: 999px;
+	transition: border-color 0.2s, background-color 0.2s;
+}
+.theme-switch::before {
+	content: '';
+	position: absolute;
+	inset: -0.75rem -0.75rem -0.75rem -0.3rem; /* little to the left: Résumé is right there */
+}
+.theme-switch::after {
+	content: '';
+	position: absolute;
+	top: 50%;
+	left: 0.1rem;
+	width: 0.75rem;
+	height: 0.75rem;
+	margin-top: -0.375rem;
+	border-radius: 50%;
+	box-shadow: inset 0 0 0 0.375rem var(--color-kite);
+	transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.theme-switch[aria-checked="true"]::after {
+	box-shadow: inset -0.2rem -0.12rem 0 0 var(--color-kite);
+}
+@media (min-width: 640px) {
+	.theme-switch {
+		width: 2.25rem;
+		height: 1.3rem;
+		margin-left: 0.5rem;
+		border: 1.5px solid color-mix(in oklab, var(--color-kite) 55%, transparent);
+	}
+	.theme-switch::before {
+		inset: -0.4rem;
+	}
+	.theme-switch::after {
+		left: 0.2rem;
+	}
+	.theme-switch:hover,
+	.theme-switch:focus-visible {
+		border-color: var(--color-kite);
+		background: color-mix(in oklab, var(--color-kite) 12%, transparent);
+	}
+	.theme-switch[aria-checked="true"]::after {
+		transform: translateX(0.95rem);
 	}
 }
 

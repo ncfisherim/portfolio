@@ -594,6 +594,7 @@ const words = name.split(' ');
 			update();
 		});
 		window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', readColors);
+		window.addEventListener('themechange', readColors); // header switch
 
 		window.addEventListener('scroll', update, { passive: true });
 		window.addEventListener('resize', measure);
