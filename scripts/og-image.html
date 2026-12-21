@@ -16,6 +16,7 @@
   .name span { display: block; white-space: nowrap; }
   .top { position: absolute; top: 60px; left: 72px; right: 72px; display: flex; justify-content: space-between; font: 400 20px "IBM Plex Mono"; color: #5c5b57; }
   .top b { color: #355e3b; font-weight: 400; }
+  .top .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #355e3b; vertical-align: 0.3em; margin: 0 0.45em; }
   .icon { width: 180px; height: 180px; background: #ecebe7; position: relative; display: grid; place-items: center; }
   .icon svg { width: 112px; height: 112px; }
   .icon b { position: absolute; top: 14px; right: 20px; font: 400 34px "IBM Plex Mono"; color: #355e3b; line-height: 1; }
@@ -23,7 +24,7 @@
 </head>
 <body>
   <div class="og" id="og">
-    <div class="top"><span><b>+</b> nathanfisher.space</span><span>Clinical Research <b>·</b> Data Analysis <b>·</b> Human-Subjects Studies</span></div>
+    <div class="top"><span><b>+</b> nathanfisher.space</span><span>Clinical Research <i class="dot"></i> Data Analysis <i class="dot"></i> Human-Subjects Studies</span></div>
     <h1 class="name" id="name"></h1>
   </div>
   <!-- Home-screen icon: the wind-blown N (same path as public/favicon.svg) + a small green "+" -->

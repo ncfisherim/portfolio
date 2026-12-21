@@ -129,9 +129,16 @@ const words = name.split(' ');
 		.role-part {
 			display: inline;
 		}
+		/* drawn as a round dot (a "·" glyph is only ~2px), centered on the lowercase letters */
 		.role-dot {
-			display: inline;
-			margin-inline: 0.5em;
+			display: inline-block;
+			width: 5px;
+			height: 5px;
+			border-radius: 50%;
+			background: var(--color-kite);
+			vertical-align: middle; /* centers on the lowercase letters */
+			font-size: 0;
+			margin-inline: 0.75rem; /* rem, not em: font-size is 0 here (hides the "·" text) */
 		}
 	}
 	.cue {
