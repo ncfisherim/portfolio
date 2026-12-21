@@ -2,7 +2,7 @@
 
 /* ───────────────────────────────────────────────
    Design tokens — the whole look lives here.
-   Palette: lab-grey paper + one "kite orange" accent.
+   Palette: lab-grey paper + one hunter-green accent ("kite" tokens: the name predates the green).
    ─────────────────────────────────────────────── */
 @theme {
 	--font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
@@ -13,8 +13,8 @@
 	--color-ink: #121211;
 	--color-muted: #5c5b57;
 	--color-line: #d2d0c9;
-	--color-kite: #ff4a1c;      /* graphics only: rules, cross, focus, cursor */
-	--color-kite-ink: #b3310a;  /* accessible orange for text */
+	--color-kite: #355e3b;      /* hunter green. Graphics: rules, cross, focus, cursor */
+	--color-kite-ink: #2d5233;  /* deeper green for text (7:1 on paper) */
 	--color-rail: #e2e0d9;      /* tinted right column (Education + Skills) */
 }
 
@@ -31,8 +31,8 @@
 		--color-ink: #ecebe7;
 		--color-muted: #9d9c96;
 		--color-line: #2b2b29;
-		--color-kite: #ff5a2e;
-		--color-kite-ink: #ff8159;
+		--color-kite: #5b9a66;
+		--color-kite-ink: #82b98b;
 		--color-rail: #1d1d1b;
 	}
 }
@@ -42,12 +42,12 @@
 	--color-ink: #ecebe7;
 	--color-muted: #9d9c96;
 	--color-line: #2b2b29;
-	--color-kite: #ff5a2e;
-	--color-kite-ink: #ff8159;
+	--color-kite: #5b9a66;
+	--color-kite-ink: #82b98b;
 	--color-rail: #1d1d1b;
 }
 
-/* Theme switch (header). The knob is a kite-orange sun (full disc) in light that carves itself
+/* Theme switch (header). The knob is a kite-green sun (full disc) in light that carves itself
    into a crescent moon in dark. Phones get the knob alone (the header has ~8px to spare at
    360px), with an invisible 40px tap area; from 640px it sits in an outlined pill like the
    Résumé button and slides across. */
@@ -123,7 +123,7 @@ body {
 	border-radius: 2px;
 }
 
-/* Text links: real underlines, offset and thin, that thicken + turn orange on hover */
+/* Text links: real underlines, offset and thin, that thicken + turn green on hover */
 .ul {
 	text-decoration-line: underline;
 	text-decoration-thickness: 1px;
@@ -137,7 +137,7 @@ body {
 	text-decoration-thickness: 2px;
 }
 
-/* Header nav: kite-orange links. Phones: underlined text (no room for more).
+/* Header nav: kite-green links. Phones: underlined text (no room for more).
    From 640px: padded hit areas that fill with a tint on hover; Résumé is an outlined button
    (same family as the Copy button in Contact). */
 .navlink {
@@ -202,7 +202,7 @@ body {
 	color: var(--color-kite);
 }
 
-/* Each entry title is led by a kite-orange wind streak, like the hero's particles, hanging in
+/* Each entry title is led by a kite-green wind streak, like the hero's particles, hanging in
    the margin so title and text share one left edge. Hovering or opening the entry is a gust:
    the streak stretches. Phones have a 1rem margin, so it stays short there. */
 .entry [data-title] {
@@ -298,13 +298,13 @@ mark[data-evidence-hover] {
 	margin: 0;
 }
 
-/* Cursors: small rounded kite-orange arrow, and a matching orange pointing hand on
+/* Cursors: small rounded green arrow (thin light outline, for dark pages), and a matching green pointing hand on
    anything clickable. Hotspots: arrow tip (5 3), fingertip (9 2). */
 html {
-	cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M5 3.5v15.2c0 .8.9 1.2 1.5.7l3.1-2.8 2.3 4.9c.3.6 1 .9 1.6.6l1.3-.6c.6-.3.9-1 .6-1.6l-2.3-4.8 4.2-.3c.8-.1 1.2-1 .6-1.6L6.6 2.8C6 2.3 5 2.7 5 3.5z' fill='%23ff4a1c'/%3E%3C/svg%3E") 5 3, auto;
+	cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M5 3.5v15.2c0 .8.9 1.2 1.5.7l3.1-2.8 2.3 4.9c.3.6 1 .9 1.6.6l1.3-.6c.6-.3.9-1 .6-1.6l-2.3-4.8 4.2-.3c.8-.1 1.2-1 .6-1.6L6.6 2.8C6 2.3 5 2.7 5 3.5z' fill='%23355e3b' stroke='%23ecebe7' stroke-width='1.2' paint-order='stroke'/%3E%3C/svg%3E") 5 3, auto;
 }
 a, button, summary, [role="button"], label, .linked, .cue {
-	cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill='%23ff4a1c'%3E%3Crect x='7.6' y='1.5' width='3.6' height='12' rx='1.8'/%3E%3Crect x='11.5' y='8' width='3.2' height='6' rx='1.6'/%3E%3Crect x='15' y='9' width='3' height='5.5' rx='1.5'/%3E%3Crect x='18.3' y='10.3' width='2.7' height='5' rx='1.35'/%3E%3Crect x='2.6' y='11.2' width='7' height='3.4' rx='1.7' transform='rotate(38 6.1 12.9)'/%3E%3Cpath d='M7.6 11h13.4v4.5c0 3.6-2.9 6.5-6.5 6.5h-1.4c-2.2 0-4.1-1.1-5.3-2.9L5.3 15.8 7.6 13.6z'/%3E%3C/g%3E%3C/svg%3E") 9 2, pointer;
+	cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cdefs%3E%3Cg id='h'%3E%3Crect x='7.6' y='1.5' width='3.6' height='12' rx='1.8'/%3E%3Crect x='11.5' y='8' width='3.2' height='6' rx='1.6'/%3E%3Crect x='15' y='9' width='3' height='5.5' rx='1.5'/%3E%3Crect x='18.3' y='10.3' width='2.7' height='5' rx='1.35'/%3E%3Crect x='2.6' y='11.2' width='7' height='3.4' rx='1.7' transform='rotate(38 6.1 12.9)'/%3E%3Cpath d='M7.6 11h13.4v4.5c0 3.6-2.9 6.5-6.5 6.5h-1.4c-2.2 0-4.1-1.1-5.3-2.9L5.3 15.8 7.6 13.6z'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23h' stroke='%23ecebe7' stroke-width='2.4'/%3E%3Cuse href='%23h' fill='%23355e3b'/%3E%3C/svg%3E") 9 2, pointer;
 }
 
 /* Skills stays beside the experience column while you scroll (two-column layout only).
